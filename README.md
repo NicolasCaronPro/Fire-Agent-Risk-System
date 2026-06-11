@@ -9,6 +9,9 @@ The system leverages a specialized multi-agent workflow to aggregate predictive 
 FARS is currently implemented as a deterministic multi-agent workflow utilizing GPT-4.1 as the reasoning engine. The system relies heavily on the **Model Context Protocol (MCP)** to expose analytical tools (e.g., SHAP explanations, threshold distributions, model diagnostics) to various specialized agents. 
 
 The architecture is built around the following key agents:
+
+[📥 Download Architecture Diagram (agentsystem3.pdf)](./agentsystem3.pdf)
+
 - **Season**: Analyzes seasonal patterns and global activity trends.
 - **Diagnostic**: Evaluates the predictive model's performance (monotonic consistency, F1, AUOC).
 - **Feature (SHAP)**: Analyzes global variable importance for the specific model.
@@ -26,6 +29,8 @@ A critical requirement for operational deployment is the reproducibility of the 
 - **Zero-Temperature Execution**: The final FARS Classifier agent is executed in a strictly deterministic configuration (`temperature = 0`) to prevent stochastic variations native to LLMs.
 - **Evaluated Consistency**: Across multiple independent executions on identical data, the variance of the predicted ordinal classes is highly concentrated around zero.
 - **Ambiguity Resolution**: The minor variations observed correspond exclusively to highly ambiguous borderline situations between adjacent risk classes. In the future, this can be further mitigated by returning an "alternative plausible risk level" or employing a multi-run majority vote.
+
+![Reproducibility Violin Plot](./violon_bulleting.png)
 
 ## Operational Cost Study
 Generating daily operational reports via LLMs introduces computational and monetary costs. A detailed cost analysis based on GPT-4.1 (estimated at \$2/1M input tokens, \$8/1M output tokens) demonstrates the operational viability of the system.
