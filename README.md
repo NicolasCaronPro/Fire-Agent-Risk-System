@@ -8,7 +8,10 @@ The system leverages a specialized multi-agent workflow to aggregate predictive 
 [📥 Download Example Operational Report (report_2023-06-18_rendered.pdf)](./report_2023-06-18_rendered.pdf)
 
 ## Current Implemented Architecture
-FARS is currently implemented as a deterministic multi-agent workflow utilizing GPT-4.1 as the reasoning engine. The system relies heavily on the **Model Context Protocol (MCP)** to expose analytical tools (e.g., SHAP explanations, threshold distributions, model diagnostics) to various specialized agents. 
+FARS is currently implemented as a deterministic multi-agent workflow utilizing GPT-4.1 as the reasoning engine. 
+
+> [!NOTE]
+> The code in this repository only presents the agents. The Model Context Protocol (MCP) servers providing the analytical tools (e.g., SHAP explanations, threshold distributions, model diagnostics) must be added and configured depending on your specific usage environment.
 
 The architecture is built around the following key agents:
 
